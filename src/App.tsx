@@ -18,7 +18,7 @@ import {
 
 const WAITLIST_ENDPOINT = import.meta.env.VITE_WAITLIST_ENDPOINT?.trim() || '';
 const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL?.trim() || '';
-const ADMIN_APP_URL = import.meta.env.VITE_ADMIN_APP_URL?.trim() || '';
+const ADMIN_APP_URL = import.meta.env.VITE_ADMIN_APP_URL?.trim() || '/lexpunch/login';
 
 const FEATURES = [
   {
@@ -248,17 +248,15 @@ export function App() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            {ADMIN_APP_URL && (
-              <a
-                href={ADMIN_APP_URL}
-                className="hidden rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-white transition hover:bg-white/10 sm:inline-flex"
-              >
-                Admin Sign In
-              </a>
-            )}
+            <a
+              href={ADMIN_APP_URL}
+              className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-white transition hover:bg-white/10 sm:text-sm"
+            >
+              Admin Sign In
+            </a>
             <a
               href="#early-access"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#651A8A] via-[#AB2CB3] to-[#D946EF] px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-purple-950/40 transition hover:opacity-95 sm:text-sm"
+              className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#651A8A] via-[#AB2CB3] to-[#D946EF] px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-purple-950/40 transition hover:opacity-95 sm:inline-flex sm:text-sm"
             >
               Get Early Access
             </a>

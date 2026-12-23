@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer components {
+  .lex-card {
+    @apply rounded-2xl border border-purple-100/80 bg-white shadow-sm dark:border-white/10 dark:bg-[#211E29];
+  }
+
+  .lex-input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#17151D] outline-none transition focus:border-[#AB2CB3] focus:ring-2 focus:ring-[#AB2CB3]/20 dark:border-white/15 dark:bg-[#17151D] dark:text-[#F8F7FA];
+  }
+
+  .lex-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#651A8A] to-[#AB2CB3] px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .lex-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-[#17151D] transition hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-[#F8F7FA] dark:hover:bg-white/10;
+  }
+}

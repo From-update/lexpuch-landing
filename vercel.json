@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/lexpunch", "destination": "/lexpunch/index.html" },
+    { "source": "/lexpunch/(.*)", "destination": "/lexpunch/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

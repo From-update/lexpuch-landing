@@ -1,36 +1,40 @@
-# LexPunch Landing Page (Upcoming / Coming Soon)
+# LexPunch Web (Landing Page + Admin Dashboard)
 
-Standalone React + Vite + Tailwind CSS landing page for **`lexpunch.lexiontech.in`**.
+Single Vercel-ready repository serving both:
+- **`/`** (`https://lexpunch.lexiontech.in/`) — Upcoming React Landing Page
+- **`/lexpunch/`** (`https://lexpunch.lexiontech.in/lexpunch/login`) — Full LexPunch Admin Dashboard
 
 ## Local Development
 
 ```bash
-cd landing-page
 npm install
-npm run dev
+npm run dev        # Landing page at http://localhost:5174
+npm run dev:admin  # Admin dashboard at http://localhost:5173/lexpunch/
 ```
 
-Opens at `http://localhost:5174`.
-
-## Production Build
+## Production Build (Single Vercel Output)
 
 ```bash
 npm run build
 ```
 
-Outputs static assets to `dist/`.
+Outputs:
+- `dist/` — Landing Page
+- `dist/lexpunch/` — Admin Dashboard (`base: '/lexpunch/'`)
 
-## Deploy on Vercel (`lexpunch.lexiontech.in`)
+## Vercel Environment Variables
 
-1. Go to Vercel → **Add New → Project** and import `From-update/lexpuch-landing`.
-2. Keep the default Vite settings:
-   - **Framework Preset:** `Vite`
-   - **Root Directory:** `./` *(leave default)*
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-3. Optional environment variables (see `.env.example`):
-   - `VITE_WAITLIST_ENDPOINT` — POST webhook/API URL to collect Early Access signups.
-   - `VITE_CONTACT_EMAIL` — Contact email displayed in the Early Access section.
-   - `VITE_ADMIN_APP_URL` — Shows an **Admin Sign In** link in the header once the dashboard is live.
-4. Click **Deploy**, then go to **Settings → Domains** and add `lexpunch.lexiontech.in`.
-5. In your `lexiontech.in` DNS panel, add the exact `CNAME` record Vercel displays (`Name`: `lexpunch`).
+1. **`VITE_API_BASE_URL`** *(required for Admin Dashboard login)* — your deployed backend API URL, e.g.:
+   `https://lexpunch-api.lexiontech.in/api/v1`
+   *(Also set `CORS_ALLOWED_ORIGINS=https://lexpunch.lexiontech.in` on the backend server.)*
+2. **`VITE_WAITLIST_ENDPOINT`** *(optional)* — webhook/API URL to collect Early Access signups.
+3. **`VITE_CONTACT_EMAIL`** *(optional)* — contact email shown in the Early Access section.
+4. **`VITE_ADMIN_APP_URL`** *(optional)* — overrides the **Admin Sign In** link (defaults to `/lexpunch/login`).
+
+## Vercel Project Settings (`From-update/lexpuch-landing`)
+
+- **Framework Preset:** `Vite`
+- **Root Directory:** `./`
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+- **Custom Domain:** `lexpunch.lexiontech.in`
